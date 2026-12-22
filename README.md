@@ -6,12 +6,18 @@
 
 ```yaml
 image:
-  repository: "адрес образа в формате cr.yandex/<registry id>/<repo name>"
+  repository: "cr.yandex/crp9f9lelp4rgseut8vn/dds_service"  # Для сервиса DDS
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "версия образа в реджистри"
+  tag: "v2026-12-22-r1"
 ```
-
+```yaml
+image:
+  repository: "cr.yandex/crp9f9lelp4rgseut8vn/cdm_service"  # Для сервиса CDM
+  pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: "v2026-12-22-r1"
+```
 Установите Helm-чарт:
 
 ```shell
@@ -29,3 +35,5 @@ helm upgrade --install --atomic test app
 Назначте этой группе роль `container-registry.images.puller`:
 
 <img src="img/regisry_role.png" alt="Contact Point" width="512"/>
+
+# Роль назначена: container-registry.images.puller для All users

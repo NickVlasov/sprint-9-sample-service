@@ -1,0 +1,27 @@
+# Воспользуемся официальным образом для запуска python.
+FROM python:3.10
+
+# Обновим компоненты в контейнере.
+RUN apt-get update -y
+
+# Сначала только requirements — слой закэшируется,
+# и при правках кода pip запускаться заново не будет.
+COPY requirements.txt .
+RUN pip install -r requirements.txt --timeout=120 --retries=10
+
+# Переходим в директорию src — ВАЖНО: до COPY.
+WORKDIR /src
+
+# Копируем содержимое src в рабочую директорию /src
+COPY ./src/. .
+
+# Устанавливаем сертификат для подключения к ресурсам в Яндекс Облаке.
+RUN mkdir -p /crt
+RUN wget "https://storage.yandexcloud.net/cloud-certs/CA.pem" --output-document /crt/YandexInternalRootCA.crt
+RUN chmod 0644 /crt/YandexInternalRootCA.crt
+
+# Говорим, что запускать будем python.
+ENTRYPOINT ["python"]
+
+# А именно, файл app.py в директории src.
+CMD ["app.py"]
